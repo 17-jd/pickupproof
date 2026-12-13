@@ -1,5 +1,7 @@
 # PickupProof
 
+[Open PickupProof](https://pickupproof.vercel.app/)
+
 A field guide for buying a used laptop in person. Paste the listing on your phone, get specific questions for the seller, then open the site on the actual laptop with permission. It works without a login, installation, or model API.
 
 ## Try it
@@ -10,10 +12,10 @@ The parser uses English keyword rules and USD amounts. Claims can be misread or 
 
 ## Privacy
 
-Listing text, decisions and cost inputs stay in this browser tab using sessionStorage where available. They do not sync across devices. Clear the session on a borrowed laptop. The keyboard tool records positions only while the test is active and does not collect typed strings. No analytics, third-party scripts or external services are used by this app. Hosting providers may independently log web requests.
+Listing text, decisions and cost inputs stay in this browser tab using sessionStorage where available. They do not sync across devices. Clear the session on a borrowed laptop. The keyboard tool records positions only while the test is active and does not collect typed strings. On the production hostname only, through December 23 UTC, the official Merry Shipmas /u.js counter sends the project ID, pseudonymous browser ID, channel and any tester tag to the organizer. It does not send listing text or results. A visitor ID may persist in browser storage. Clear session only resets your inspection data. The offline version has no counter. Hosting providers may independently log web requests.
 
 ## Build record and disclosure
 
-New project started December 13, 2026 during Merry Shipmas. No pre-existing app code or third-party packages. The illustration is original inline SVG. Built with HTML, CSS, JavaScript, Web Audio, the browser Battery Status API where supported and browser storage. Aside AI coding assistance, including parallel coding agents, was used for concept development, implementation, illustration and testing. Node.js and browser automation were used for QA. This version does not claim a sponsor API integration, outside users or peer feedback.
+New project started December 13, 2026 during Merry Shipmas. No pre-existing app code or third-party packages. The illustration is original inline SVG. Built with HTML, CSS, JavaScript, Web Audio, the browser Battery Status API where supported and browser storage. Aside AI coding assistance, including parallel coding agents, was used for concept development, implementation, illustration and testing. Node.js and browser automation were used for QA. Official event script: https://app.merryshipmas.com/u.js, served by the organizer. No claim of a live sponsor messaging integration, verified outside users or peer changes.
 
 Run `node test.cjs` to test the listing parser. No npm install is needed.
