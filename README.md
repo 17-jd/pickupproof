@@ -1,0 +1,19 @@
+# PickupProof
+
+A field guide for buying a used laptop in person. Paste the listing on your phone, get specific questions for the seller, then open the site on the actual laptop with permission. It works without a login, installation, or model API.
+
+## Try it
+
+Open `index.html` in a modern browser. To host, publish this directory as a static site. Choose **Try an example → Check listing**. The $240 ThinkPad is missing a charger and has short stated battery life. Check the questions, then start the pickup tests. Try the screen and keyboard controls. Mark an ownership issue to see the stop warning. Add $74.50 for extras to see $314.50 total. Save the inspection as plain text.
+
+The parser uses English keyword rules and USD amounts. Claims can be misread or omitted. Tests are user-observed, not a certification, appraisal or fraud guarantee. The keyboard uses US physical positions. Some devices intercept special keys or omit the Battery API. No battery health is inferred from current charge. Use the manual checks where needed.
+
+## Privacy
+
+Listing text, decisions and cost inputs stay in this browser tab using sessionStorage where available. They do not sync across devices. Clear the session on a borrowed laptop. The keyboard tool records positions only while the test is active and does not collect typed strings. No analytics, third-party scripts or external services are used by this app. Hosting providers may independently log web requests.
+
+## Build record and disclosure
+
+New project started December 13, 2026 during Merry Shipmas. No pre-existing app code or third-party packages. The illustration is original inline SVG. Built with HTML, CSS, JavaScript, Web Audio, the browser Battery Status API where supported and browser storage. Aside AI coding assistance, including parallel coding agents, was used for concept development, implementation, illustration and testing. Node.js and browser automation were used for QA. This version does not claim a sponsor API integration, outside users or peer feedback.
+
+Run `node test.cjs` to test the listing parser. No npm install is needed.
