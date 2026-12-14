@@ -6,3 +6,16 @@ assert.ok(!analyze('MacBook Air M2, no activation lock. No deposit.').flags.some
 assert.ok(analyze('Dell Latitude $300. Deposit required before pickup.').flags.some(x=>x.severity==='stop'));
 assert.equal(analyze('Laptop for sale, price negotiable').price,null);
 console.log('Example, ownership, negations, deposits and missing price checks passed.');
+assert.equal(a.missingCharger,true);
+assert.equal(a.specs.find(x=>x.label==='Battery').value,'1 hour runtime');
+assert.equal(analyze('Charger included').missingCharger,false);
+const cost=(repairs,comparison='300',price='240',missing=true)=>analyze.estimate({price,repairs,comparison},missing);
+assert.deepEqual(cost(''),{amount:240,pending:true,difference:null});
+assert.deepEqual(cost('74.50'),{amount:314.50,pending:false,difference:14.50});
+assert.equal(cost('0').difference,-60);
+assert.equal(cost('','240','240',false).difference,0);
+assert.equal(cost('0.10','0.30','0.20').difference,0);
+assert.equal(cost('25','').difference,null);
+assert.ok(cost('0','300','').error);
+assert.ok(cost('-1').error);
+console.log('Charger, runtime, subtotal and comparison checks passed.');

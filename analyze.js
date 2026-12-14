@@ -58,7 +58,7 @@
     const swollen = asserted(/\b(?:(?:swollen|bulging|puffy) battery|battery (?:is )?(?:swollen|bulging|swelling))\b/gi);
     const pct = health && Number(health[1] ?? health[2]);
     const count = cycles && Number(cycles[1] ?? cycles[2]);
-    const battery = [swollen || badBattery, health && pct + '%', cycles && count + ' cycles', runtime && `${runtime[1] || runtime[3]} ${runtime[2] || runtime[4]}`].filter(Boolean).join(', ')
+    const battery = [swollen || badBattery, health && pct + '%', cycles && count + ' cycles', runtime && `${/^(an?|one)$/i.test(runtime[1]) ? 1 : runtime[1] || runtime[3]} ${runtime[2] || runtime[4]} runtime`].filter(Boolean).join(', ')
       || first(/\b(?:(?:good|great|excellent|new|replaced|healthy|original) battery|battery (?:is |condition: ?)?(?:normal|good|great|excellent|new|replaced|healthy))\b/i);
     const absent = first(/\b(?:(?:no|without|missing|lost|doesn't (?:come with|include)|does not (?:come with|include)|not including) (?:a |the |any )?(?:power adapter|charger|charging cable|power cord)(?! (?:issues?|problems?|damage))|(?:charger|power adapter|power cord) (?:is )?(?:missing|not included|not supplied|sold separately|extra|lost)|laptop only)\b/i);
     const included = first(/\b(?:(?:with|w\/|includes?|included|comes with|plus|and|have|has)\s*(?:a |an |the )?(?:(?:original|official|apple|oem|usb-c|magsafe|\d+\s*w|power|generic|aftermarket) )*(?:charger|adapter|power cord)|(?:charger|power adapter|power cord)\s*(?:is |: ?)?(?:included|provided|comes with it|yes)|(?:original|oem|apple|\d+\s*w) charger)\b/i);
@@ -107,8 +107,22 @@
       break;
     }
     const specs = [['Model', model], ['Chip', chip], ['RAM', ram], ['Storage', storage], ['Battery', battery], ['Charger', charger]].map(([label, value]) => ({label, value: value || null}));
-    return {specs, flags, questions, message, price};
+    return {specs, flags, questions, message, price, missingCharger: Boolean(absent)};
   }
+  // Work in cents. A missing accessory with no estimate is not a free accessory.
+  function estimate({price, repairs, comparison}, missingCharger) {
+    const blank = v => v == null || v === '';
+    const cents = v => Math.round(Number(v) * 100);
+    const pending = missingCharger && blank(repairs);
+    const invalid = v => !blank(v) && (Number(v) < 0 || !Number.isSafeInteger(cents(v)));
+    if (invalid(price) || invalid(repairs)) return {error: 'Check amounts'};
+    if (blank(price)) return {error: 'Add a price'};
+    const total = cents(price) + (blank(repairs) ? 0 : cents(repairs));
+    if (!Number.isSafeInteger(total)) return {error: 'Check amounts'};
+    const difference = pending || blank(comparison) || invalid(comparison) ? null : (total - cents(comparison)) / 100;
+    return {amount: total / 100, pending, difference};
+  }
+  analyze.estimate = estimate;
   root.analyze = analyze;
   if (typeof module !== 'undefined' && module.exports) module.exports = analyze;
 })(globalThis);
